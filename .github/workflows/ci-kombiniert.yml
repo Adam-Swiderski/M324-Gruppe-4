@@ -1,11 +1,8 @@
 # Variante A (Vergleich): alles in einem Job nacheinander.
+# Nicht mehr automatisch ausgelöst (final ist Variante B), nur noch manuell für den Vergleich.
 name: CI (Variante A - kombiniert)
 
 on:
-  push:
-    branches: [main, "feat/**", "bugfix/**"]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
