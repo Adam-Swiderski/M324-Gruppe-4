@@ -1,0 +1,43 @@
+# Variante A (Vergleich): alles in einem Job nacheinander.
+name: CI (Variante A - kombiniert)
+
+on:
+  push:
+    branches: [main, "feat/**", "bugfix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-a-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build, Test & Systemtest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: employee-service bauen und testen
+        working-directory: Code/P2/Mikroservice_1_Verwaltung_von_Mitarbeitern
+        run: sh ./mvnw -B verify
+      - name: ticket-service bauen und testen
+        working-directory: Code/P2/Mikroservice_2_Verwaltung_von_Tickets
+        run: sh ./mvnw -B verify
+      - name: Systemtest ausführen
+        run: >
+          bash Code/tests/system-test.sh
+          Code/P2/Mikroservice_1_Verwaltung_von_Mitarbeitern/target/employee-service-*.jar
+          Code/P2/Mikroservice_2_Verwaltung_von_Tickets/target/ticket-service-*.jar
+      - name: Build-Ergebnis hochladen (JARs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-jars-${{ github.sha }}
+          path: Code/P2/*/target/*.jar
+          retention-days: 14
