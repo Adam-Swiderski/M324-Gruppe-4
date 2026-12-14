@@ -11,6 +11,7 @@
   - [Erlaubte Merge-Wege](#erlaubte-merge-wege)
   - [Anwendungsbeispiel](#anwendungsbeispiel)
 - [Semantic Versioning](#semantic-versioning)
+- [Continuous Integration (P3)](Dokumentation/CI/P3_CI.md)
 ## Lernjournal
  
 - Sandro, [Lernjournal Google Docs](https://docs.google.com/document/d/1CIr05FZOiyJgAC_m1EpGrpeQ7XEgO1Q3kbUQgy1xe44/edit?tab=t.0#heading=h.gaj5ai4ayi09)
